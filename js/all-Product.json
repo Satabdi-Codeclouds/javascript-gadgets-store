@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Mouse",
+    "description": "Ergonomic wireless mouse with USB receiver.",
+    "price": 19.99,
+    "category": "Electronics",
+    "stock": 120,
+    "image": "images/product-1.jpg",
+    "sku": "1568719",
+    "color": "blue"
+  },
+  {
+    "id": 2,
+    "name": "Bluetooth Headphones",
+    "description": "Over-ear noise-cancelling Bluetooth headphones.",
+    "price": 89.99,
+    "category": "Electronics",
+    "stock": 85,
+    "image": "images/product-2.jpg",
+    "sku": "1568720",
+    "color": "blue"
+  },
+  {
+    "id": 3,
+    "name": "Coffee Maker",
+    "description": "12-cup programmable coffee maker with auto shut-off.",
+    "price": 49.99,
+    "category": "Home Appliances",
+    "stock": 45,
+    "image": "images/product-3.jpg",
+    "sku": "1568721",
+    "color": "blue"
+  },
+  {
+    "id": 4,
+    "name": "Yoga Mat",
+    "description": "Non-slip yoga mat with carrying strap.",
+    "price": 25.99,
+    "category": "Fitness",
+    "stock": 200,
+    "image": "images/product-4.jpg",
+    "sku": "1568723",
+    "color": "green"
+  },
+  {
+    "id": 5,
+    "name": "Gaming Keyboard",
+    "description": "RGB mechanical keyboard for gaming.",
+    "price": 59.99,
+    "category": "Electronics",
+    "stock": 70,
+    "image": "images/product-5.jpg",
+    "sku": "1568724",
+    "color": "red"
+  },
+  {
+    "id": 6,
+    "name": "Smartwatch",
+    "description": "Water-resistant smartwatch with heart rate monitor.",
+    "price": 129.99,
+    "category": "Wearables",
+    "stock": 60,
+    "image": "images/product-6.jpg",
+    "sku": "1568725",
+    "color": "blue"
+  },
+  {
+    "id": 7,
+    "name": "Desk Lamp",
+    "description": "LED desk lamp with adjustable brightness.",
+    "price": 29.99,
+    "category": "Home & Office",
+    "stock": 90,
+    "image": "images/product-7.jpg",
+    "sku": "1568726",
+    "color": "blue"
+  },
+  {
+    "id": 8,
+    "name": "Water Bottle",
+    "description": "Insulated stainless steel water bottle.",
+    "price": 18.49,
+    "category": "Outdoor",
+    "stock": 150,
+    "image": "images/product-8.jpg",
+    "sku": "1568727",
+    "color": "green"
+  }
+  
+]
