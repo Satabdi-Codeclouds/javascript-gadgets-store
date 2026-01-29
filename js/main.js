@@ -3,12 +3,20 @@ Template Name: ShopGrids - Bootstrap 5 eCommerce HTML Template.
 Author: GrayGrids
 */
 
-(function () {
-    //===== Prealoder
+async function include(file, id) {
+    let response = await fetch(file);
+    let data = await response.text();
+    document.getElementById(id).innerHTML = data;
+}
 
-    window.onload = function () {
-        window.setTimeout(fadeout, 500);
-    }
+
+
+async function init() {
+    await include("includes/header.html", "header");
+    await include("includes/footer.html", "footer");
+    menuSelection()
+    setTimeout(fadeout, 500);
+
 
     function fadeout() {
         document.querySelector('.preloader').style.opacity = '0';
@@ -37,106 +45,96 @@ Author: GrayGrids
     navbarToggler.addEventListener('click', function () {
         navbarToggler.classList.toggle("active");
     });
+}
 
+function menuSelection() {
+    let currentslug = window.location.pathname.split('/').pop();
+    currentslug = currentslug ?? "index.html"
+    const menuItems = document.querySelectorAll("#nav a");
+    menuItems.forEach(link => {
+        let href = link.getAttribute("href");
+        if (href === currentslug) {
+            link.classList.add("active");
+            let parent = link.closest(".sub-menu");
+            if (parent) {
+                const parentMenuLink = link.parentElement?.parentElement?.parentElement?.firstElementChild;
+                const childMenuItems = parentMenuLink?.getAttribute("data-children")
+                if (childMenuItems?.length > 0 && childMenuItems.includes(href)) {
+                    parentMenuLink.classList.add('active')
+                }
+                parent.classList.add("show");
+                let parentToggle = parent.previousElementSibling;
+                if (parentToggle) {
+                    parentToggle.classList.remove("collapsed");
+                    parentToggle.setAttribute("aria-expanded", "true");
+                }
+            }
+        }
+    });
+
+}
+
+(function () {
+    //===== Prealoder
+
+    init()
+    setTimeout(() => { updateCartBadge() }, 1000)
 
 })();
 
 
 
+window.updateCartBadge = function () {
+    const cartCount = document.getElementById('cart-count')
+    cartCount.innerHTML = CartService.count();
+};
+
+
+var totalProducts = [];
+var productLoading = true;
 fetch("../js/all-Product.json")
     .then(response => response.json())
     .then(products => {
-        const container = document.getElementById("product-container");
-        const container2 = document.getElementById("product-container2");
-        const limited = products.slice(0, 3);
-        
+        totalProducts = products;
+        productLoading = false
+    })
+function showSuggestions() {
+    if (productLoading) return;
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const suggestionsEl = document.getElementById("suggestions");
 
+    suggestionsEl.innerHTML = "";
 
-        products.forEach(product => {
-            const card = document.createElement("div");
-            card.classList.add("col-lg-3");
+    if (!input) return;
 
-            card.innerHTML =
+    const filtered = totalProducts.filter(product =>
+        product.name.toLowerCase().includes(input) ||
+        product.category.toLowerCase().includes(input) ||
+        product.color.toLowerCase().includes(input)
+    );
+    let html = ''
+    filtered.forEach(product => {
+        const li = document.createElement("li");
+        html += `
+      <li><a data-link="product-details.html?product-id=${product.id}" class="suggestion-item" href="javascript:void(0);"><strong>${product.name}</strong>
+      <small>(${product.category}, ${product.color})</small></a></li>
+    `;
+        // li.onclick = () => {
+        //     document.getElementById("searchInput").value = product.name;
+        //     suggestionsEl.innerHTML = "";
+        // };
 
-                `  <div class="single-product">
-                        <div class="product-image">
-                            <img src="${product.image}" alt="#">
-                            <div class="button">
-                                <a href="" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-                            </div>
-                        </div>
-                        <div class="product-info">
-                            <span class="category">${product.category}</span>
-                            <h4 class="title">
-                                <a href="">${product.name}</a>
-                            </h4>
-                            <ul class="review">
-                                <li><i class="lni lni-star-filled"></i></li>
-                                <li><i class="lni lni-star-filled"></i></li>
-                                <li><i class="lni lni-star-filled"></i></li>
-                                <li><i class="lni lni-star-filled"></i></li>
-                                <li><i class="lni lni-star"></i></li>
-                                <li><span>4.0 Review(s)</span></li>
-                            </ul>
-                            <div class="price">
-                                <span>$${product.price.toFixed(2)}</span>
-                            </div>
-                        </div>
-                        </div>
-
-                    `;
-
-            container.appendChild(card);
-
-
-
-
-
-
-        })
-
-        
-
-        limited.forEach(product => {
-            const card = document.createElement("div");
-            card.classList.add("col-lg-4");
-
-            card.innerHTML =
-
-                `  <div class="single-product">
-                        <div class="product-image">
-                            <img src="${product.image}" alt="#">
-                            <div class="button">
-                                <a href="" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-                            </div>
-                        </div>
-                        <div class="product-info">
-                            <span class="category">${product.category}</span>
-                            <h4 class="title">
-                                <a href="">${product.name}</a>
-                            </h4>
-                            <ul class="review">
-                                <li><i class="lni lni-star-filled"></i></li>
-                                <li><i class="lni lni-star-filled"></i></li>
-                                <li><i class="lni lni-star-filled"></i></li>
-                                <li><i class="lni lni-star-filled"></i></li>
-                                <li><i class="lni lni-star"></i></li>
-                                <li><span>4.0 Review(s)</span></li>
-                            </ul>
-                            <div class="price">
-                                <span>$${product.price.toFixed(2)}</span>
-                            </div>
-                        </div>
-                        </div>
-
-                    `;
-
-            container2.appendChild(card);
-
-
-
-
-
-
-        })
     });
+    suggestionsEl.innerHTML = html
+
+    setTimeout(()=>{
+        document.querySelectorAll('.suggestion-item').forEach((suggestionItem)=>{
+            suggestionItem.addEventListener('click',function (){
+                console.log(this.getAttribute('data-link'))
+                window.location.href = this.getAttribute('data-link')
+            })
+        })
+    },1)
+}
+
+
